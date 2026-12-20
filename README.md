@@ -11,8 +11,8 @@ npm run dev
 
 Copy `.env.example` to `.env.local` and add your Supabase URL and browser anon key.
 
+Apply `supabase/migrations/20261221000000_relicsfinance.sql` before using authenticated modules. The migration creates user-owned tables, RLS policies, private storage policies, initial editable settings, debt records, schedule records, and a trigger that seeds initial values for newly created users.
+
+No service-role key belongs in this project. Uploads are restricted to a private `relicsfinance/{auth.uid()}` storage path.
+
 ## Supabase
-
-Apply `supabase/migrations/20261221000000_relicsfinance.sql` to a Supabase project. Tables have row-level security policies for `auth.uid() = user_id`.
-
-Never put the Supabase service-role key in browser code or public environment variables.

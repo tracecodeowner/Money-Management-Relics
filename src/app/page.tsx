@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   Area,
@@ -94,13 +95,13 @@ const debts = [
 ];
 
 const nav = [
-  { label: "Overview", icon: LayoutDashboard, active: true },
-  { label: "Keuangan", icon: WalletCards },
-  { label: "Trading", icon: TrendingUp },
-  { label: "ShopeeFood", icon: Bike },
-  { label: "Boxing", icon: Dumbbell },
-  { label: "Utang", icon: CreditCard },
-  { label: "Laporan", icon: ReceiptText },
+  { label: "Overview", icon: LayoutDashboard, href: "/", active: true },
+  { label: "Keuangan", icon: WalletCards, href: "/income" },
+  { label: "Trading", icon: TrendingUp, href: "/trading" },
+  { label: "ShopeeFood", icon: Bike, href: "/income" },
+  { label: "Boxing", icon: Dumbbell, href: "/income" },
+  { label: "Utang", icon: CreditCard, href: "/debts" },
+  { label: "Laporan", icon: ReceiptText, href: "/reports" },
 ];
 
 function AnimatedNumber({ value, format = "rupiah" }: { value: number; format?: "rupiah" | "usd" }) {
@@ -182,11 +183,11 @@ export default function Home() {
         </div>
         <nav>
           {nav.map((item) => (
-            <button key={item.label} className={item.active ? "active" : ""}>
+            <Link key={item.label} href={item.href} className={item.active ? "active" : ""}>
               <item.icon size={18} />
               <span>{item.label}</span>
               {item.label === "Utang" && <i>5</i>}
-            </button>
+            </Link>
           ))}
         </nav>
         <button className="settings-link" onClick={() => setSettingsOpen(true)}>
